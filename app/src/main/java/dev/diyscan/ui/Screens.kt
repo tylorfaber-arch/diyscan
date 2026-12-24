@@ -776,14 +776,6 @@ fun SettingsScreen(
         Panel(Modifier.fillMaxWidth()) {
             SectionLabel("Instrument theme")
             Spacer(Modifier.height(4.dp))
-            Text(
-                when (state.themeMode) {
-                    dev.diyscan.ui.theme.ThemeMode.SYSTEM -> "Follows your phone's light/dark setting."
-                    dev.diyscan.ui.theme.ThemeMode.LIGHT -> "Workshop Daylight: high contrast under shop lights."
-                    dev.diyscan.ui.theme.ThemeMode.DARK -> "Night Cockpit: low glare in a dark cab."
-                },
-                color = Palette.TextMuted, style = MaterialTheme.typography.bodyMedium,
-            )
             Spacer(Modifier.height(12.dp))
             val modes = dev.diyscan.ui.theme.ThemeMode.entries
             SegmentedControl(modes.map { it.label }, modes.indexOf(state.themeMode), { onThemeMode(modes[it]) })
